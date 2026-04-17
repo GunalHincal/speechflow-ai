@@ -1,0 +1,108 @@
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f5f5f5;
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+.snake-container {
+  text-align: center;
+  background-color: #fff;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+}
+
+h1 {
+  margin-bottom: 15px;
+  color: #333;
+}
+
+#snakeCanvas {
+  border: 2px solid #4caf50;
+  margin: 20px 0;
+  display: block;
+  background-color: #001f3f;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+}
+
+button {
+  padding: 10px 20px;
+  margin: 8px;
+  font-size: 16px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  background-color: #ff7043;
+  color: white;
+  transition: background-color 0.3s ease;
+}
+
+button:hover {
+  background-color: #f4511e;
+}
+
+#snakeScore {
+  font-size: 20px;
+  font-weight: bold;
+  color: #388e3c;
+  margin-top: 10px;
+}
+
+.score-display {
+  margin-top: 10px;
+  font-size: 20px;
+  font-weight: normal;
+  color: #000000;
+  text-align: center;
+}
+
+.snake-controls {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.snake-controls button {
+  margin: 0 5px;
+}
+
+.snake-controls button:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+}
+
+.snake-controls button:disabled:hover {
+  background-color: #ccc;
+}
+
+.snake-controls button:active {
+  background-color: #e64a19;
+}
+
+.snake-controls button:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(255, 112, 67, 0.5);
+}
+
+.snake-controls button:focus-visible {
+  outline: 2px solid #ff7043;
+  outline-offset: 2px;
+}
+
+.snake-controls button:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.snake-controls button:disabled:focus {
+  outline: none;
+}
+
+.snake-controls button:disabled:focus-visible {
+  outline: 2px solid #ccc;
+  outline-offset: 2px;
+}

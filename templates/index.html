@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <title>TranscribeAI</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+  <header class="app-header">
+    <div class="header-controls">
+      <button id="themeBtn" class="ctrl-btn" title="Tema değiştir">🌙</button>
+      <button id="langBtn"  class="ctrl-btn" title="Dil değiştir">TR</button>
+    </div>
+    <h1 data-i18n="appTitle">🎧 TranscribeAI</h1>
+    <p data-i18n="appSubtitle">Ses ve video dosyalarını yapay zeka ile metne dönüştür</p>
+  </header>
+
+  <!-- Transkripsiyon -->
+  <div class="container transcribe-box">
+
+    <div class="upload-area" id="uploadArea">
+      <input type="file" id="fileInput" accept=".mp3,.wav,.mp4,.m4a,.ogg,.caf,.aac,.flac" />
+      <label for="fileInput" class="upload-label">
+        <span class="upload-icon">📂</span>
+        <span id="fileName" data-i18n="uploadPlaceholder">Dosya seçin veya sürükleyin</span>
+        <small data-i18n="uploadHint">MP3, WAV, MP4, M4A, OGG, AAC, FLAC — Maks 500 MB</small>
+      </label>
+    </div>
+
+    <!-- Model Seçici -->
+    <div class="model-selector">
+      <p class="model-label" data-i18n="selectModel">Model Seçin:</p>
+      <div class="model-cards">
+
+        <label class="model-card">
+          <input type="radio" name="whisper-model" value="tiny">
+          <div class="model-info">
+            <span class="model-name">Tiny</span>
+            <span class="model-bar"><span class="bar-fill" style="width:20%"></span></span>
+            <span class="model-speed" data-i18n="tinySpeed">~10 sn</span>
+            <span class="model-desc"  data-i18n="tinyDesc">En hızlı, temel doğruluk</span>
+          </div>
+        </label>
+
+        <label class="model-card">
+          <input type="radio" name="whisper-model" value="base">
+          <div class="model-info">
+            <span class="model-name">Base</span>
+            <span class="model-bar"><span class="bar-fill" style="width:38%"></span></span>
+            <span class="model-speed" data-i18n="baseSpeed">~30 sn</span>
+            <span class="model-desc"  data-i18n="baseDesc">Hızlı, iyi doğruluk</span>
+          </div>
+        </label>
+
+        <label class="model-card selected">
+          <input type="radio" name="whisper-model" value="small" checked>
+          <div class="model-info">
+            <span class="model-name">Small</span>
+            <span class="model-bar"><span class="bar-fill" style="width:58%"></span></span>
+            <span class="model-speed" data-i18n="smallSpeed">~1 dk</span>
+            <span class="model-desc"  data-i18n="smallDesc">Dengeli hız &amp; doğruluk ✓</span>
+          </div>
+        </label>
+
+        <label class="model-card">
+          <input type="radio" name="whisper-model" value="medium">
+          <div class="model-info">
+            <span class="model-name">Medium</span>
+            <span class="model-bar"><span class="bar-fill" style="width:78%"></span></span>
+            <span class="model-speed" data-i18n="mediumSpeed">~3 dk</span>
+            <span class="model-desc"  data-i18n="mediumDesc">Yüksek doğruluk</span>
+          </div>
+        </label>
+
+        <label class="model-card">
+          <input type="radio" name="whisper-model" value="large">
+          <div class="model-info">
+            <span class="model-name">Large</span>
+            <span class="model-bar"><span class="bar-fill" style="width:100%"></span></span>
+            <span class="model-speed" data-i18n="largeSpeed">~8 dk</span>
+            <span class="model-desc"  data-i18n="largeDesc">En yüksek doğruluk</span>
+          </div>
+        </label>
+
+      </div>
+    </div>
+
+    <button id="uploadBtn" disabled data-i18n="startBtn">Transkripsiyona Başla</button>
+    <div class="message" id="messageBox"></div>
+    <div class="links"   id="downloadLinks"></div>
+  </div>
+
+  <!-- Oyunlar -->
+  <div class="container game-box">
+    <div class="game-header">
+      <h2 data-i18n="gamesTitle">🎮 Beklerken Eğlen</h2>
+      <p data-i18n="gamesSubtitle">Transkripsiyon tamamlanırken vakit geçir — oyun oyna!</p>
+    </div>
+
+    <div class="game-tabs">
+      <button class="tab-btn active" data-game="xox"        data-i18n="tabXox">⭕ XOX</button>
+      <button class="tab-btn"        data-game="snake"      data-i18n="tabSnake">🐍 Snake</button>
+      <button class="tab-btn"        data-game="battlestar" data-i18n="tabBattlestar">🚀 BattleStar</button>
+      <button class="tab-btn"        data-game="trex"       data-i18n="tabTrex">🦕 T-Rex</button>
+    </div>
+
+    <div class="game-panels">
+
+      <!-- XOX -->
+      <div class="game-panel active" id="panel-xox">
+        <div class="game-center">
+          <div class="game-top-bar">
+            <select id="levelSelect" class="game-select">
+              <option value="easy"   data-i18n="easy">Kolay</option>
+              <option value="medium" data-i18n="medium" selected>Orta</option>
+              <option value="hard"   data-i18n="hard">Zor</option>
+            </select>
+            <button id="resetButton" class="game-btn-secondary" data-i18n="restartGame">↺ Yeniden</button>
+          </div>
+          <div class="board" id="xoxBoard">
+            <div class="cell" data-index="0"></div>
+            <div class="cell" data-index="1"></div>
+            <div class="cell" data-index="2"></div>
+            <div class="cell" data-index="3"></div>
+            <div class="cell" data-index="4"></div>
+            <div class="cell" data-index="5"></div>
+            <div class="cell" data-index="6"></div>
+            <div class="cell" data-index="7"></div>
+            <div class="cell" data-index="8"></div>
+          </div>
+          <p id="gameStatus"></p>
+        </div>
+      </div>
+
+      <!-- Snake — dikey dikdörtgen -->
+      <div class="game-panel" id="panel-snake">
+        <div class="game-center">
+          <p class="game-score"><span data-i18n="scoreLabel">Skor:</span> <span id="snakeScore">0</span></p>
+          <canvas id="snakeCanvas" width="400" height="560"></canvas>
+          <div class="game-controls">
+            <button id="snakeStartBtn"   class="game-btn" data-i18n="startGame">▶ Başla</button>
+            <button id="snakeRestartBtn" class="game-btn" style="display:none" data-i18n="restartGame">↺ Yeniden</button>
+          </div>
+          <p class="game-hint" data-i18n="snakeHint">← → ↑ ↓ tuşlarıyla yönet</p>
+        </div>
+      </div>
+
+      <!-- BattleStar — snake ile aynı yükseklik -->
+      <div class="game-panel" id="panel-battlestar">
+        <div class="game-center">
+          <p class="game-score"><span data-i18n="scoreLabel">Skor:</span> <span id="score">0</span></p>
+          <canvas id="battlestarCanvas" width="400" height="560"></canvas>
+          <div class="game-controls">
+            <button id="battlestarStartBtn" class="game-btn" data-i18n="startGame">▶ Başla</button>
+          </div>
+          <p class="game-hint" data-i18n="battlestarHint">← → hareket &nbsp;|&nbsp; SPACE ateş et</p>
+        </div>
+      </div>
+
+      <!-- T-Rex — geniş ve daha yüksek -->
+      <div class="game-panel" id="panel-trex">
+        <div class="game-center">
+          <p class="game-score">
+            <span data-i18n="scoreLabel">Skor:</span> <span id="trexScore">0</span>
+            &nbsp;|&nbsp;
+            <span data-i18n="highLabel">Rekor:</span> <span id="trexHigh">0</span>
+          </p>
+          <canvas id="trexCanvas" width="800" height="280"></canvas>
+          <p class="game-hint" id="trexHint" data-i18n="trexStartHint">SPACE veya ↑ — başlamak için &nbsp;|&nbsp; Mobil: ekrana dokun</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+  <script src="/static/games/xox/script.js"></script>
+  <script src="/static/games/snake/script.js"></script>
+  <script src="/static/games/battlestar/script.js"></script>
+  <script src="/static/games/trex/script.js"></script>
+  <script src="/static/script.js"></script>
+
+</body>
+</html>

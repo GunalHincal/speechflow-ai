@@ -1,0 +1,63 @@
+fastapi
+uvicorn[standard]
+python-multipart
+setuptools<82
+wheel
+git+https://github.com/openai/whisper.git
+ffmpeg-python
+torch==2.11.0+cpu
+torchaudio==2.11.0+cpu
+--extra-index-url https://download.pytorch.org/whl/cpu
+
+
+# ─────────────────────────────────────────────────────────────
+#  KURULUM SIRASI (Windows — venv aktif olmalı)
+# ─────────────────────────────────────────────────────────────
+#
+#  1. Yeni venv oluştur (sadece ilk seferinde):
+#       python -m venv venv
+#
+#  2. Venv'i aktive et:
+#       .\venv\Scripts\activate
+#
+#  3. Setuptools'u ÖNCE sabitle (torch 2.11.0 setuptools>=82 ile uyumsuz):
+#       pip install "setuptools<82"
+#
+#  4. Requirements'ı yükle:
+#       pip install -r requirements.txt --default-timeout=100
+#
+#  5. Sunucuyu başlat:
+#       uvicorn main:app --reload
+#
+# ─────────────────────────────────────────────────────────────
+#  YARDIMCI KOMUTLAR
+# ─────────────────────────────────────────────────────────────
+#
+#  Yüklü paketleri listele:          pip list
+#  Tüm paketleri kaldır (temizlik):  pip uninstall -r requirements.txt -y
+#  Venv'i tamamen sil:               Remove-Item -Recurse -Force venv
+#  Freeze (sürümleri kaydet):        pip freeze > requirements.txt
+
+
+
+
+
+# pip install --upgrade pip setuptools wheel
+# pip install -r requirements.txt
+# pip install -r requirements.txt --default-timeout=100
+# Remove-Item -Recurse -Force venv
+# python -m venv venv
+# .\venv\Scripts\activate
+# Command Palette yeni venv i interpreter ata
+
+
+# Komut	                                             Açıklama
+# pip uninstall -r requirements.txt	                 Tüm paketleri kaldırır, ama her seferinde onay ister
+# pip uninstall -r requirements.txt -y	             Tüm paketleri onaysız, otomatik kaldırır
+# pip install -r requirements.txt	                 Requirements dosyasındaki paketleri yükler
+# pip freeze > requirements.txt	                     Ortamdaki tüm paketlerin versiyonlarını requirements.txt olarak kaydeder
+# pip freeze > requirements.txt --local	             Ortamdaki tüm paketlerin versiyonlarını requirements.txt olarak kaydeder, ama global paketleri dahil etmez
+# pip freeze > requirements.txt --all	             Ortamdaki tüm paketlerin versiyonlarını requirements.txt olarak kaydeder, ama global paketleri dahil etmez
+# pip list	                                         Ortamdaki tüm paketleri ve versiyonlarını listeler
+# pip list --local	                                 Ortamdaki tüm paketleri ve versiyonlarını listeler, ama global paketleri dahil etmez
+# pip list --all	                                 Ortamdaki tüm paketleri ve versiyonlarını listeler, ama global paketleri dahil etmez

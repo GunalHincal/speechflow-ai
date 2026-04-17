@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title>🕹️ XOX (Tic-Tac-Toe)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+
+  <!-- 🎮 Yeni Şık Kutulu Arayüz -->
+  <div class="container game-box">
+    <h2 class="xox-title">🧠 Tic Tac Toe - AI ile Oyna</h2>
+      Oyunun amacı üçlü kombinasyonu yakalamak.<br>
+      Zeki ol, stratejini kur ve yapay zekaya meydan oku!<br>
+      Zorluk seviyeni seç ve hemen oynamaya başla!<br>
+      <br>🎯 Bakalım AI seni alt edebilecek mi?<br>
+    </p>
+
+    <!-- 🎲 Oyun Alanı -->
+    <div id="xoxBoard" class="board">
+      <button class="cell" data-index="0"></button>
+      <button class="cell" data-index="1"></button>
+      <button class="cell" data-index="2"></button>
+      <button class="cell" data-index="3"></button>
+      <button class="cell" data-index="4"></button>
+      <button class="cell" data-index="5"></button>
+      <button class="cell" data-index="6"></button>
+      <button class="cell" data-index="7"></button>
+      <button class="cell" data-index="8"></button>
+    </div>
+
+    <!-- 🧠 Oyun Durumu -->
+    <p id="gameStatus" class="status"></p>
+
+    <!-- 🔁 Sıfırla Butonu ve Zorluk -->
+    <div style="margin-top: 20px; display: flex; flex-direction: column; align-items: center; gap: 15px;">
+      <button id="resetButton" class="btn-green">Yeniden Başla</button>
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 5px;">
+        <label for="levelSelect">Zorluk:</label>
+        <select id="levelSelect">
+          <option value="easy">Kolay</option>
+          <option value="medium" selected>Orta</option>
+          <option value="hard">Zor</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    const statusText = document.getElementById("gameStatus");
+
+    function showVictoryEffect() {
+      statusText.classList.add("win");
+      statusText.innerHTML = "Kazandınız !! 🎉";
+      const duration = 3000;
+      const end = Date.now() + duration;
+
+      (function frame() {
+        confetti({ particleCount: 3, angle: 60, spread: 90, origin: { x: 0 } });   // sol
+        confetti({ particleCount: 3, angle: 120, spread: 90, origin: { x: 1 } });  // sağ
+        confetti({ particleCount: 10, spread: 360, origin: { x: 0.5, y: 0.5 } });  // merkez
+        if (Date.now() < end) requestAnimationFrame(frame);
+      })();
+    }
+
+    function showDefeatEffect() {
+      statusText.classList.add("lose");
+      statusText.innerHTML = "Kaybettiniz.. 😢<br><small style='font-size: 12px; color: #333;'>Tekrar deneyin!</small>";
+
+      // Sad Rain animasyonu (AI kazandığında)
+      const duration = 2000;
+      const end = Date.now() + duration;
+      (function sadRain() {
+        confetti({
+          particleCount: 6,
+          angle: 90,
+          spread: 15,
+          origin: { x: Math.random(), y: 0 },
+          colors: ["#ff4d4d"]
+        });
+        if (Date.now() < end) requestAnimationFrame(sadRain);
+      })();
+    }
+
+    function showDrawEffect() {
+      statusText.classList.remove("win", "lose");
+      statusText.classList.add("draw");
+      statusText.innerHTML = "Berabere Kaldınız 😐<br><small style='font-size: 12px; color: #333;'>Devam mı :)</small>";
+
+    }
+  </script>
+</body>
+</html>
